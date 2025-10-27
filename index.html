@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Workspace App</title>
+    <style>
+        /* Modern futuristic style with black cyber background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            /* Cyber background: neon grid pattern */
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.5);
+        }
+
+        .burger-menu {
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        .burger-line {
+            width: 25px;
+            height: 3px;
+            background-color: #0ff; /* Neon cyan */
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        .user-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #333;
+            background-image: url('https://via.placeholder.com/50?text=User'); /* Standard user pic placeholder */
+            margin-right: 10px;
+        }
+
+        .welcome-text {
+            font-size: 24px;
+            color: #0ff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            transition: left 0.3s ease;
+            border-right: 1px solid #0ff;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin: 20px 0;
+        }
+
+        .sidebar a {
+            color: #0ff;
+            text-decoration: none;
+            font-size: 18px;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(0, 255, 255, 0.2);
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 20px;
+            display: none;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        /* square boxes */
+        .box {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid #0ff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .box h2 {
+            color: #0ff;
+        }
+
+        /* Update pill */
+        .update-pill {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff0; /* Neon yellow */
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* News box */
+        .news-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid #0ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .news-box.expanded {
+            width: 80%;
+            height: 80%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .news-content {
+            padding: 10px;
+            color: #fff;
+        }
+
+        /* Chat interface for AI Assistant */
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #0ff;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .chat-message {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .user-message {
+            background-color: rgba(0, 255, 255, 0.2);
+            text-align: right;
+        }
+
+        .ai-message {
+            background-color: rgba(255, 0, 255, 0.2); /* Neon magenta */
+        }
+
+        /* Customizable casual section */
+        .casual-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #0ff;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Futuristic animations */
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px #0ff; }
+            50% { box-shadow: 0 0 30px #0ff; }
+            100% { box-shadow: 0 0 10px #0ff; }
+        }
+
+        .box, .news-box {
+            animation: glow 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- News Box -->
+<div class="news-box" id="news-box" onclick="expandNews(event)">
+    <div class="news-content" id="news-content">
+        <h3>News Feed</h3>
+        <div class="news-feed">
+            <!-- Dynamic news items -->
+            <div class="news-item">
+                <p>Project deadline extended to Nov 5!</p>
+                <span class="timestamp">Oct 27, 2025 14:30</span>
+            </div>
+            <div class="news-item">
+                <p>New AI feature released for kitchen help.</p>
+                <span class="timestamp">Oct 27, 2025 10:15</span>
+            </div>
+            <div class="news-item">
+                <p>Team meeting scheduled for tomorrow.</p>
+                <span class="timestamp">Oct 26, 2025 16:00</span>
+            </div>
+        </div>
+        <button class="close-news" onclick="shrinkNews()">✖</button>
+    </div>
+    <div class="add-news">
+        <input type="text" id="news-input" placeholder="Add news...">
+        <button onclick="addNews()">Add</button>
+    </div>
+</div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="burger-menu" onclick="toggleSidebar()">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+        </div>
+        <div class="user-pic"></div>
+        <div class="welcome-text">Welcome back</div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="#" onclick="showSection('work')">Work</a></li>
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('casual')">Casual</a></li>
+            <li><a href="#" onclick="showSection('ai')">AI Assistant</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Sections -->
+    <div class="main-content active" id="work">
+        <div class="box" id="email-box">
+            <h2>Email</h2>
+            <p>Receive and send emails. (Placeholder for email functionality)</p>
+            <div class="update-pill">2 new</div>
+            <!-- Email form placeholder -->
+            <input type="text" placeholder="To:">
+            <textarea placeholder="Message"></textarea>
+            <button>Send</button>
+        </div>
+        <div class="box" id="projects-box">
+            <h2>Projects</h2>
+            <p>See/change progress, report issues. (Placeholder)</p>
+            <div class="update-pill">Progress updated</div>
+            <!-- Project list placeholder -->
+            <ul>
+                <li>Project 1: In Progress</li>
+            </ul>
+        </div>
+        <div class="box" id="requests-box">
+            <h2>Requests</h2>
+            <p>Request transfer or new proposal. (Placeholder)</p>
+            <div class="update-pill">1 pending</div>
+            <!-- Request form placeholder -->
+            <select>
+                <option>Transfer</option>
+                <option>New Proposal</option>
+            </select>
+            <button>Submit</button>
+        </div>
+        <div class="box" id="contacts-box">
+            <h2>Contacts</h2>
+            <p>Contact advisers, supervisors, managers. (Placeholder)</p>
+            <div class="update-pill">New message</div>
+            <!-- Contacts list placeholder -->
+            <ul>
+                <li>Adviser: adviser@example.com</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content" id="home">
+        <div class="box" id="recipes-box">
+            <h2>Recipes</h2>
+            <p>Add recipes with dates/times. AI reminds if expiring. (Placeholder)</p>
+            <div class="update-pill">Expiry alert</div>
+            <!-- Add item -->
+            <input type="text" placeholder="Recipe name">
+            <input type="date" placeholder="Expiry date">
+            <button>Add</button>
+        </div>
+        <div class="box" id="kitchen-help-box">
+            <h2>Help with Kitchen</h2>
+            <p>AI asks about meal, sets timer. (Placeholder)</p>
+            <div class="update-pill">Timer set</div>
+        </div>
+        <div class="box" id="cleaning-help-box">
+            <h2>Help with Cleaning</h2>
+            <p>AI provides methods. (Placeholder)</p>
+            <div class="update-pill">New tip</div>
+        </div>
+        <!-- Add more as needed -->
+    </div>
+
+    <div class="main-content" id="casual">
+        <h2>Casual - Fully Customizable</h2>
+        <div id="casual-items"></div>
+        <input type="text" id="casual-input" placeholder="Add new item">
+        <button onclick="addCasualItem()">Add</button>
+        <!-- Items will be added here dynamically -->
+    </div>
+
+    <div class="main-content" id="ai">
+        <h2>AI Assistant</h2>
+        <div class="chat-container" id="chat-container"></div>
+        <input type="text" id="chat-input" placeholder="Ask anything...">
+        <button onclick="sendMessage()">Send</button>
+        <!-- Placeholder for local AI integration -->
+    </div>
+
+    <!-- News Box -->
+    <div class="news-box" id="news-box" onclick="toggleNews()">
+        <div class="news-content">
+            <h3>News</h3>
+            <p>Latest updates: Item 1, Item 2. (Add news here)</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        function showSection(section) {
+            const sections = document.querySelectorAll('.main-content');
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            toggleSidebar(); // Close sidebar after selection
+        }
+
+        function toggleNews() {
+            const newsBox = document.getElementById('news-box');
+            newsBox.classList.toggle('expanded');
+        }
+
+        // Casual section functions
+        function addCasualItem() {
+            const input = document.getElementById('casual-input');
+            if (input.value) {
+                const item = document.createElement('div');
+                item.className = 'casual-item';
+                item.innerHTML = `${input.value} <button onclick="editItem(this)">Edit</button> <button onclick="deleteItem(this)">Delete</button>`;
+                document.getElementById('casual-items').appendChild(item);
+                input.value = '';
+                // Before add, alert (as per user: let me know first)
+                alert('Adding new item: ' + input.value);
+            }
+        }
+
+        function editItem(btn) {
+            const item = btn.parentElement;
+            const newText = prompt('Edit item:', item.firstChild.textContent.trim());
+            if (newText) {
+                alert('Changing item to: ' + newText);
+                item.firstChild.textContent = newText;
+            }
+        }
+
+        function deleteItem(btn) {
+            const item = btn.parentElement;
+            alert('Deleting item: ' + item.firstChild.textContent.trim());
+            item.remove();
+        }
+
+        // AI Chat placeholder
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            if (input.value) {
+                const userMsg = document.createElement('div');
+                userMsg.className = 'chat-message user-message';
+                userMsg.textContent = input.value;
+                document.getElementById('chat-container').appendChild(userMsg);
+
+                // Simulate AI response (placeholder for local AI)
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'chat-message ai-message';
+                aiMsg.textContent = 'AI Response: Acknowledged - ' + input.value; // Integrate local AI here
+                document.getElementById('chat-container').appendChild(aiMsg);
+
+                input.value = '';
+                document.getElementById('chat-container').scrollTop = document.getElementById('chat-container').scrollHeight;
+            }
+        }
+
+        // Note: For full functionalities like email sending, AI reminders, timers, etc., integrate backend services or local storage/JS logic as needed.
+        // AI responsiveness, notifications, priorities are placeholders; expand with more JS.
+    </script>
+</body>
+</html>
